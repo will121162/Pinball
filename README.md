@@ -58,6 +58,18 @@ mysql> select * from sessions;
 |         17 | test_user   |
 |         18 | test_user   |
 +------------+-------------+
-
-
 ```
+
+# embedded plan 
+
+to use a ring buffer with static memory allocation to represent the FIFO queue used in the python example.
+lack of knowledge in dynamic memory allocation as well as lack of requirement, leads to a static solution.
+
+workarounds to cover the data structures will require research, and an introduction into general C, my knowledge is limited to Arduino c
+
+consideration into SQL connection stability has been made, due to use of Ethernet (Olimex PoE ESP32) this has been reduced in severity.
+thought was made to use a broker such as MQTT to retain SQL connection stability/ reliability
+
+mega to interface and read pin triggers and paddle usage, ESP to communicate via UART to mega and then write to SQL via network
+ESP to keep score, process score bord (additional table within sql server, TBD) as well as other possible features such as sevseg score display, all TBD.
+
