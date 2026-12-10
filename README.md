@@ -3,6 +3,13 @@ This is a software project with multiple steps, with the ultimate goal of writin
 
 this also opens the option for post game analysis, given the simulation and the embedded solution write /will write to a mysql server with session specific metrics.
 
+## current tasks:
+the knowledge required to effectively implement the queue using embedded C++ (memory management) has lead me to progress my knowledge using my boot camp of choice: 
+- https://www.boot.dev/courses/learn-c
+- https://www.boot.dev/courses/learn-memory-management-c
+- my progress on these courses can be found here:
+- https://www.boot.dev/u/will121162
+
 ## SQL schema;
 ```sql
 +-------------+-------------+------+-----+---------+----------------+
