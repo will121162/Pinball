@@ -9,7 +9,7 @@ the knowledge required to effectively implement the queue using embedded C++ (me
 - https://www.boot.dev/courses/learn-memory-management-c
 - my progress on these courses can be found here:
 - https://www.boot.dev/u/will121162
-
+ 
 ## SQL schema;
 ```sql
 +-------------+-------------+------+-----+---------+----------------+
