@@ -64,12 +64,12 @@ loop_unit = 1000
 session_id = initialise_sql(game_username, init_cursor) # need to add ability to return session_id to then upload per row to SQL, session_id is saved per void loop (session)
 
 for i in range(loop_unit): #this is just a limited iterative loop to allow for cycling simulating the void loop in cpp
-    loop_time = datetime.now()
+    loop_time = datetime.now() # game time is accurate to 1ms, each loop takes a snapshot of the game events, so each digital high detected gets the same time stamp
     for pin in pins:
         if len(queue.stack) > 100: #not needed for python, needed for cpp MC integration, although it does catch possible queue pop failures
             raise Exception('runtime_stack exceeded 100 units')
 
-        random_int = randint(1, 4)  #a simple method for randomly assigning a 1 in 4 chance
+        random_int = randint(1, 4)  #a simple method for randomly assigning a 1 in 4 chance of digital high
         if random_int == 1:
             pin.state = True
 
