@@ -1,9 +1,8 @@
 #include "dht.h"
 #include <SoftwareSerial.h>
-SoftwareSerial softSerial(8,12);
+SoftwareSerial softSerial(11,12);
 
 #define dht_apin 7
-#define led_out 45
 dht DHT;
 
 void setup(){

@@ -23,9 +23,14 @@ flipper_r = Pin(state=False,points=None,num=50, time=None)
 #define flipper_l 52
 #define flipper_r 53
 
+#include <SoftwareSerial.h>
+SoftwareSerial softSerial(8,12);
+
 
 void setup() {
 
+    Serial.begin(9600);
+    softSerial.begin(9600);
     // link pin numbers to class object Pin.num = num
     //define struct shape
   // put your setup code here, to run once:
@@ -34,5 +39,5 @@ void setup() {
 
 void loop() {
   // put your main code here, to run repeatedly:
-
+softwareSerial.write();
 }

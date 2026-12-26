@@ -40,6 +40,7 @@ wario = Pin(state=False, points=0, num=8,time=None)
 
 flipper_l = Pin(state=False,points=None,num=40, time=None) #it's a flipper, no points, events needed for logs
 flipper_r = Pin(state=False,points=None,num=50, time=None) #it's a flipper, no points, events needed for logs
+ball_pit = Pin(state =False,points = None,num=30, time=None) #detects balls that fall past the flippers
 
 pins = [mario, peach, luigi, bowser, toad, toadette, yoshi, wario, flipper_l, flipper_r] #flippers included to confirm activation via state check
 
@@ -64,6 +65,9 @@ loop_unit = 1000
 session_id = initialise_sql(game_username, init_cursor) # need to add ability to return session_id to then upload per row to SQL, session_id is saved per void loop (session)
 
 for i in range(loop_unit): #this is just a limited iterative loop to allow for cycling simulating the void loop in cpp
+    ball_pit.state = randint(1, 1000)
+    if ball_pit.state == 1:
+        raise Exception ('Game Over!') # simulates game failure
     loop_time = datetime.now() # game time is accurate to 1ms, each loop takes a snapshot of the game events, so each digital high detected gets the same time stamp
     for pin in pins:
         if len(queue.stack) > 100: #not needed for python, needed for cpp MC integration, although it does catch possible queue pop failures
