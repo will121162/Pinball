@@ -1,4 +1,4 @@
-#include "struct_def.h"
+#include "../struct_def.h"
 /*
 mario = Pin(state=False, points=0, num=1, time=None)
 peach = Pin(state=False, points=0, num=2,time=None)
